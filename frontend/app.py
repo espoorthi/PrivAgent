@@ -951,10 +951,73 @@ st.markdown(
         background:rgba(8,17,31,.48); margin-top:10px;
         color:#c9d9e9; font-size:13px;
     }
+    .pa-hero {
+        position:relative; overflow:hidden; padding:25px 28px; margin:4px 0 22px;
+        border:1px solid #294967; border-radius:18px;
+        background:linear-gradient(115deg,rgba(12,42,66,.98),rgba(13,27,48,.96) 58%,rgba(10,61,78,.72));
+        box-shadow:0 18px 48px rgba(0,0,0,.22);
+    }
+    .pa-hero:after {
+        content:""; position:absolute; width:260px; height:260px; right:-75px; top:-125px;
+        border:1px solid rgba(103,232,249,.20); border-radius:50%;
+        box-shadow:0 0 0 22px rgba(34,211,238,.035),0 0 0 48px rgba(34,211,238,.025);
+    }
+    .pa-hero-kicker { color:#67e8f9; font-size:10px; letter-spacing:.2em; font-weight:700; }
+    .pa-hero-title { color:#f4f9ff; font:700 29px 'Space Grotesk',sans-serif; margin:7px 0 4px; }
+    .pa-hero-copy { color:#a9bdd3; font-size:13px; max-width:720px; }
+    .pa-section-label { color:#6ddcf3; font-size:10px; letter-spacing:.17em; font-weight:700; margin:12px 0 8px; }
+    .pa-stage {
+        background:linear-gradient(145deg,#142941,#0e1d30);
+        border:1px solid #29425f; border-radius:13px; padding:14px 15px; min-height:105px;
+    }
+    .pa-stage-num { color:#60d5f4; font:700 11px 'Space Grotesk',sans-serif; letter-spacing:.12em; }
+    .pa-stage-title { color:#f2f7ff; font:600 14px 'Space Grotesk',sans-serif; margin:7px 0 4px; }
+    .pa-stage-copy { color:#9bb0c8; font-size:11px; line-height:1.45; }
+    .pa-stage-state { color:#6ee7b7; font-size:10px; font-weight:700; margin-top:9px; }
+    .pa-panel {
+        border:1px solid #29425f; border-radius:14px; padding:16px 18px;
+        background:linear-gradient(145deg,rgba(19,37,59,.94),rgba(13,26,44,.94));
+    }
+    .pa-panel-kicker { color:#7dd3fc; font-size:10px; letter-spacing:.15em; font-weight:700; }
+    .pa-panel-title { color:#f2f7ff; font:600 17px 'Space Grotesk',sans-serif; margin:5px 0; }
+    .pa-panel-copy { color:#9db1c9; font-size:12px; line-height:1.55; }
+    .pa-stat-number { color:#f4f9ff; font:700 25px 'Space Grotesk',sans-serif; }
+    .pa-login-layout {
+        display:grid; grid-template-columns:1.1fr .9fr; gap:18px;
+        max-width:1050px; margin:5vh auto 0;
+    }
+    .pa-login-visual {
+        min-height:430px; border:1px solid #294967; border-radius:20px;
+        padding:34px; display:flex; flex-direction:column; justify-content:space-between;
+        background:
+          radial-gradient(circle at 75% 35%,rgba(34,211,238,.20),transparent 28%),
+          linear-gradient(145deg,#102d49,#091827 72%);
+        box-shadow:0 22px 65px rgba(0,0,0,.25);
+    }
+    .pa-login-symbol {
+        width:76px; height:76px; display:flex; align-items:center; justify-content:center;
+        border:1px solid rgba(103,232,249,.45); border-radius:22px;
+        background:rgba(8,145,178,.15); color:#67e8f9; font-size:37px;
+        box-shadow:0 0 45px rgba(34,211,238,.12);
+    }
+    .pa-login-visual-title { color:#f5faff; font:700 32px 'Space Grotesk',sans-serif; line-height:1.15; max-width:390px; }
+    .pa-login-visual-copy { color:#a8bed4; font-size:13px; line-height:1.7; max-width:390px; }
+    .pa-login-form {
+        border:1px solid #29425f; border-radius:20px; padding:30px 26px;
+        background:linear-gradient(145deg,#14243a,#0d1a2b);
+        box-shadow:0 22px 65px rgba(0,0,0,.25);
+    }
+    @media (max-width: 800px) {
+        .pa-login-layout { grid-template-columns:1fr; margin-top:2vh; }
+        .pa-login-visual { min-height:260px; padding:24px; }
+        .pa-login-form { padding:22px; }
+    }
     @media (max-width: 700px) {
         .pa-login-wrap { padding:20px; margin-top:2vh; }
         .pa-login-title { font-size:27px; }
         h1 { font-size:1.7rem !important; }
+        .pa-hero { padding:20px; }
+        .pa-hero-title { font-size:24px; }
     }
     </style>
     """,
@@ -1223,25 +1286,37 @@ if "last_investigation_details" not in st.session_state:
 if st.session_state.user is None:
     st.markdown(
         """
-        <div class="pa-login-wrap">
-          <div class="pa-login-kicker">PRIVACY-AWARE SECURITY OPERATIONS</div>
-          <div class="pa-login-title">PrivAgent <span style="color:#38bdf8">/</span> Secure Access</div>
-          <div class="pa-login-copy">
-            AI-assisted cybersecurity incident investigation with task-aware
-            data minimization and privacy enforcement.
+        <div class="pa-login-layout">
+          <div class="pa-login-visual">
+            <div>
+              <div class="pa-login-symbol">⌘</div>
+              <div class="pa-eyebrow" style="margin-top:28px">AI-POWERED SECURITY INTELLIGENCE</div>
+              <div class="pa-login-visual-title">Investigate threats.<br><span style="color:#67e8f9">Protect privacy.</span></div>
+              <div class="pa-login-visual-copy">
+                A privacy-aware cybersecurity investigation platform that selects
+                relevant Windows security evidence, minimizes unnecessary data
+                and uses protected records for AI-assisted analysis.
+              </div>
+            </div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap">
+              <span class="pa-pill">TASK-AWARE ANALYSIS</span>
+              <span class="pa-pill">TADME</span>
+              <span class="pa-pill">PRIVACY-FIRST AI</span>
+            </div>
           </div>
-          <div class="pa-login-feature">◈ &nbsp; Task-aware event selection</div>
-          <div class="pa-login-feature">◈ &nbsp; Privacy-protected security evidence</div>
-          <div class="pa-login-feature">◈ &nbsp; AI-powered incident analysis</div>
-        </div>
+          <div class="pa-login-form">
+            <div class="pa-login-kicker">SECURE WORKSPACE</div>
+            <div class="pa-login-title" style="font-size:27px">Welcome back</div>
+            <div class="pa-login-copy" style="margin-bottom:24px">
+              Sign in with your PrivAgent account to access your security operations workspace.
+            </div>
         """,
         unsafe_allow_html=True,
     )
-    st.markdown("<div style='max-width:760px;margin:0 auto'>", unsafe_allow_html=True)
     with st.form("login_form"):
-        username = st.text_input("Username")
-        login_password = st.text_input("Password", type="password")
-        login_button = st.form_submit_button("Login")
+        username = st.text_input("Username", placeholder="Enter your username")
+        login_password = st.text_input("Password", type="password", placeholder="Enter your password")
+        login_button = st.form_submit_button("Access PrivAgent  →", use_container_width=True)
 
     if login_button:
         try:
@@ -1254,7 +1329,16 @@ if st.session_state.user is None:
                 st.error("Invalid username or password.")
         except Exception as exc:
             st.error(f"Login failed: {exc}")
-    st.markdown("</div>", unsafe_allow_html=True)
+    st.markdown(
+        """
+            <div style="border-top:1px solid #29425f;margin-top:24px;padding-top:16px;color:#8198b2;font-size:11px">
+              PRIVAGENT · PRIVACY-AWARE CYBERSECURITY INCIDENT ANALYSIS
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     st.stop()
 
 # ---------- Logged-in User ----------
@@ -1350,8 +1434,20 @@ st.sidebar.caption("PrivAgent | Major Project")
 # DASHBOARD
 # ==================================================
 if page == "Dashboard":
-    st.title("Security Operations Dashboard")
-    st.caption("Overview of Windows Security Events")
+    st.markdown(
+        """
+        <div class="pa-hero">
+          <div class="pa-hero-kicker">SECURITY OPERATIONS / OVERVIEW</div>
+          <div class="pa-hero-title">Security Intelligence Center</div>
+          <div class="pa-hero-copy">
+            Monitor Windows security telemetry, understand event patterns and
+            launch privacy-aware investigations from one workspace.
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown('<div class="pa-section-label">ENVIRONMENT SNAPSHOT</div>', unsafe_allow_html=True)
     if not db_connected:
         st.warning("Configure the database connection in the deployment secrets.")
     elif logged_in_user.get("role") == "Analyst":
@@ -1416,18 +1512,41 @@ if page == "Dashboard":
 # MODULE 2 AND MODULE 3: TASK ANALYSIS AND PRIVACY
 # ==================================================
 elif page == "Investigation":
-    st.title("Incident Investigation")
-    st.caption(
-        "Gemini-based task understanding and "
-        "Task-Aware Data Minimization Engine (TADME)"
+    st.markdown(
+        """
+        <div class="pa-hero">
+          <div class="pa-hero-kicker">AI INVESTIGATION WORKSPACE</div>
+          <div class="pa-hero-title">Investigate with evidence. Protect by design.</div>
+          <div class="pa-hero-copy">
+            Describe a security concern. PrivAgent identifies the relevant telemetry,
+            minimizes exposure and analyzes only privacy-protected event records.
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
+    st.markdown('<div class="pa-section-label">INVESTIGATION PIPELINE</div>', unsafe_allow_html=True)
+    stage_cols = st.columns(4)
+    stages = [
+        ("01", "TASK ANALYSIS", "Understand the request and select event fields."),
+        ("02", "TADME", "Retrieve only relevant security evidence."),
+        ("03", "PRIVACY SHIELD", "Exclude unnecessary fields and mask identifiers."),
+        ("04", "AI ANALYSIS", "Analyze protected records and report findings."),
+    ]
+    for col, (num, title, desc) in zip(stage_cols, stages):
+        col.markdown(
+            f'<div class="pa-stage"><div class="pa-stage-num">{num} / MODULE</div>'
+            f'<div class="pa-stage-title">{title}</div><div class="pa-stage-copy">{desc}</div></div>',
+            unsafe_allow_html=True,
+        )
+    st.markdown('<div class="pa-section-label">NEW INVESTIGATION</div>', unsafe_allow_html=True)
     query_text = st.text_area(
         "Investigation Request",
         placeholder="Example: Identify repeated failed login attempts...",
         key="investigation_query",
     )
 
-    if st.button("Analyze Incident", type="primary", key="analyze_incident"):
+    if st.button("▶  Run Privacy-Aware Investigation", type="primary", key="analyze_incident", use_container_width=True):
         st.session_state.raw_investigation_data = None
         st.session_state.protected_investigation_data = None
         st.session_state.incident_analysis_report = None
@@ -1691,16 +1810,25 @@ elif page == "After Privacy Enforcement":
         st.error("Access denied.")
         st.stop()
 
-    st.title("After Privacy Enforcement")
-    st.caption(
-        "Minimized and masked security events used by Module 4 for incident analysis."
+    st.markdown(
+        """
+        <div class="pa-hero">
+          <div class="pa-hero-kicker">PRIVACY CONTROL / PROTECTED EVIDENCE</div>
+          <div class="pa-hero-title">After Privacy Enforcement</div>
+          <div class="pa-hero-copy">
+            Inspect the minimized security evidence prepared for AI analysis.
+            Module 4 consumes this protected dataset, never the original raw records.
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     protected_data = st.session_state.protected_investigation_data
     details = st.session_state.last_investigation_details
 
     if protected_data is not None and details is not None:
-        st.subheader("Privacy Enforcement Summary")
+        st.markdown('<div class="pa-section-label">PRIVACY TRANSFORMATION SUMMARY</div>', unsafe_allow_html=True)
         col1, col2, col3 = st.columns(3)
         col1.metric("Protected records", f"{len(protected_data):,}")
         col2.metric("Fields excluded", len(details["excluded_fields"]))
