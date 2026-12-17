@@ -1007,6 +1007,37 @@ st.markdown(
         background:linear-gradient(145deg,#14243a,#0d1a2b);
         box-shadow:0 22px 65px rgba(0,0,0,.25);
     }
+    .pa-login-right {
+        border:1px solid #294967; border-radius:20px; padding:30px 28px;
+        min-height:430px;
+        background:
+          radial-gradient(circle at 100% 0%,rgba(14,165,233,.13),transparent 35%),
+          linear-gradient(150deg,#12243a,#0b1728);
+        box-shadow:0 22px 65px rgba(0,0,0,.25);
+    }
+    [data-testid="stForm"] {
+        border:0 !important; padding:0 !important; background:transparent !important;
+    }
+    .pa-login-brandline {
+        display:flex; align-items:center; gap:10px; color:#eaf6ff;
+        font:700 14px 'Space Grotesk',sans-serif; letter-spacing:.04em;
+    }
+    .pa-login-branddot {
+        width:30px;height:30px;border-radius:9px;display:flex;align-items:center;
+        justify-content:center;background:linear-gradient(140deg,#0891b2,#2563eb);
+        color:white;font-size:17px;box-shadow:0 0 22px rgba(34,211,238,.2);
+    }
+    .pa-login-divider {height:1px;background:linear-gradient(90deg,#2b526f,transparent);margin:22px 0;}
+    .pa-login-trust {display:flex;gap:8px;align-items:center;color:#89a4bf;font-size:11px;margin-top:22px;}
+    .pa-login-trust-dot {width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.65);}
+    .pa-login-visual-grid {
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:24px;
+    }
+    .pa-login-mini {
+        border:1px solid rgba(103,232,249,.17);border-radius:11px;padding:11px;
+        background:rgba(5,17,31,.42);color:#b9cfe2;font-size:11px;line-height:1.4;
+    }
+    .pa-login-mini strong {display:block;color:#67e8f9;font:600 12px 'Space Grotesk',sans-serif;margin-bottom:4px;}
     @media (max-width: 800px) {
         .pa-login-layout { grid-template-columns:1fr; margin-top:2vh; }
         .pa-login-visual { min-height:260px; padding:24px; }
@@ -1284,61 +1315,105 @@ if "last_investigation_details" not in st.session_state:
 
 # ---------- Authentication ----------
 if st.session_state.user is None:
+    # Login-only layout: two real Streamlit columns keep the form inside its card.
     st.markdown(
         """
-        <div class="pa-login-layout">
-          <div class="pa-login-visual">
-            <div>
-              <div class="pa-login-symbol">⌘</div>
-              <div class="pa-eyebrow" style="margin-top:28px">AI-POWERED SECURITY INTELLIGENCE</div>
-              <div class="pa-login-visual-title">Investigate threats.<br><span style="color:#67e8f9">Protect privacy.</span></div>
-              <div class="pa-login-visual-copy">
-                A privacy-aware cybersecurity investigation platform that selects
-                relevant Windows security evidence, minimizes unnecessary data
-                and uses protected records for AI-assisted analysis.
-              </div>
-            </div>
-            <div style="display:flex;gap:9px;flex-wrap:wrap">
-              <span class="pa-pill">TASK-AWARE ANALYSIS</span>
-              <span class="pa-pill">TADME</span>
-              <span class="pa-pill">PRIVACY-FIRST AI</span>
-            </div>
-          </div>
-          <div class="pa-login-form">
-            <div class="pa-login-kicker">SECURE WORKSPACE</div>
-            <div class="pa-login-title" style="font-size:27px">Welcome back</div>
-            <div class="pa-login-copy" style="margin-bottom:24px">
-              Sign in with your PrivAgent account to access your security operations workspace.
-            </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    with st.form("login_form"):
-        username = st.text_input("Username", placeholder="Enter your username")
-        login_password = st.text_input("Password", type="password", placeholder="Enter your password")
-        login_button = st.form_submit_button("Access PrivAgent  →", use_container_width=True)
-
-    if login_button:
-        try:
-            user = auth.login_user(username.strip(), login_password)
-            if user:
-                st.session_state.user = user
-                st.success("Login successful.")
-                st.rerun()
-            else:
-                st.error("Invalid username or password.")
-        except Exception as exc:
-            st.error(f"Login failed: {exc}")
-    st.markdown(
-        """
-            <div style="border-top:1px solid #29425f;margin-top:24px;padding-top:16px;color:#8198b2;font-size:11px">
-              PRIVAGENT · PRIVACY-AWARE CYBERSECURITY INCIDENT ANALYSIS
-            </div>
+        <div style="max-width:1120px;margin:3vh auto 12px;text-align:center">
+          <div class="pa-eyebrow">PRIVACY-AWARE SECURITY OPERATIONS PLATFORM</div>
+          <div style="font:700 13px 'Space Grotesk',sans-serif;color:#8fa9c3;letter-spacing:.22em;margin-top:8px">
+            PRIVAGENT <span style="color:#38bdf8">/</span> SECURE ACCESS
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
+    left, right = st.columns([1.08, 0.92], gap="large")
+
+    with left:
+        st.markdown(
+            """
+            <div class="pa-login-visual">
+              <div>
+                <div class="pa-login-symbol">⌘</div>
+                <div class="pa-eyebrow" style="margin-top:30px">AI-POWERED SECURITY INTELLIGENCE</div>
+                <div class="pa-login-visual-title">
+                  Investigate threats.<br>
+                  <span style="color:#67e8f9">Protect privacy.</span>
+                </div>
+                <div class="pa-login-visual-copy" style="margin-top:13px">
+                  Turn Windows security events into meaningful investigation evidence.
+                  PrivAgent selects relevant data, minimizes unnecessary exposure and
+                  enables AI analysis using privacy-protected records.
+                </div>
+                <div class="pa-login-visual-grid">
+                  <div class="pa-login-mini"><strong>01 / UNDERSTAND</strong>AI task-aware event selection</div>
+                  <div class="pa-login-mini"><strong>02 / MINIMIZE</strong>Relevant fields, less exposure</div>
+                  <div class="pa-login-mini"><strong>03 / PROTECT</strong>Mask sensitive identifiers</div>
+                  <div class="pa-login-mini"><strong>04 / INVESTIGATE</strong>AI analysis of protected evidence</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:25px">
+                <span class="pa-pill">TASK-AWARE ANALYSIS</span>
+                <span class="pa-pill">TADME ENGINE</span>
+                <span class="pa-pill">PRIVACY-FIRST AI</span>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with right:
+        st.markdown(
+            """
+            <div class="pa-login-right">
+              <div class="pa-login-brandline">
+                <span class="pa-login-branddot">P</span>
+                PRIVAGENT WORKSPACE
+              </div>
+              <div class="pa-login-divider"></div>
+              <div class="pa-login-kicker">AUTHENTICATED ACCESS</div>
+              <div class="pa-login-title" style="font-size:30px;margin-top:10px">Welcome back.</div>
+              <div class="pa-login-copy" style="margin:8px 0 20px">
+                Sign in to continue to your secure cybersecurity investigation workspace.
+              </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        with st.form("login_form"):
+            username = st.text_input("Username", placeholder="Your username")
+            login_password = st.text_input(
+                "Password", type="password", placeholder="Your password"
+            )
+            login_button = st.form_submit_button(
+                "Sign in to PrivAgent  →", use_container_width=True
+            )
+
+        if login_button:
+            try:
+                user = auth.login_user(username.strip(), login_password)
+                if user:
+                    st.session_state.user = user
+                    st.success("Login successful.")
+                    st.rerun()
+                else:
+                    st.error("Invalid username or password.")
+            except Exception as exc:
+                st.error(f"Login failed: {exc}")
+
+        st.markdown(
+            """
+              <div class="pa-login-trust">
+                <span class="pa-login-trust-dot"></span>
+                Secure application access
+              </div>
+              <div style="color:#7189a4;font-size:10px;line-height:1.6;margin-top:18px">
+                PRIVAGENT · PRIVACY-AWARE CYBERSECURITY INCIDENT ANALYSIS
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
     st.stop()
 
 # ---------- Logged-in User ----------
