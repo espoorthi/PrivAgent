@@ -829,11 +829,132 @@ st.set_page_config(page_title="PrivAgent", page_icon="🛡️", layout="wide")
 st.markdown(
     """
     <style>
-    .stApp { background-color: #0b1220; color: #f1f5f9; }
-    [data-testid="stSidebar"] { background-color: #111c2e; }
-    .metric-card {
-        background: #17243a; padding: 20px; border-radius: 12px;
-        border: 1px solid #263852;
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+        --pa-bg: #08111f;
+        --pa-panel: #101d30;
+        --pa-panel-2: #14243a;
+        --pa-border: #263a55;
+        --pa-text: #e8f0fa;
+        --pa-muted: #91a4bc;
+        --pa-blue: #38bdf8;
+        --pa-cyan: #22d3ee;
+        --pa-green: #34d399;
+    }
+    html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
+    .stApp {
+        background:
+          radial-gradient(ellipse at 15% 0%, rgba(14, 116, 144, .13), transparent 34%),
+          linear-gradient(145deg, #08111f 0%, #0a1525 55%, #0b1728 100%);
+        color: var(--pa-text);
+    }
+    [data-testid="stHeader"] { background: rgba(8,17,31,.88); }
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0d1a2b 0%, #0a1422 100%);
+        border-right: 1px solid var(--pa-border);
+    }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+        color: #b8c8da;
+    }
+    h1, h2, h3 {
+        font-family: 'Space Grotesk', sans-serif !important;
+        letter-spacing: -.035em;
+        color: #f3f8ff !important;
+    }
+    h1 { font-size: 2.15rem !important; font-weight: 700 !important; }
+    h2 { font-size: 1.48rem !important; font-weight: 600 !important; }
+    h3 { font-size: 1.12rem !important; font-weight: 600 !important; }
+    p, label, li { color: #d5e1ef; }
+    [data-testid="stMetric"] {
+        background: linear-gradient(145deg, #14243a, #101d30);
+        border: 1px solid #2a405e;
+        border-radius: 14px;
+        padding: 17px 18px;
+        box-shadow: 0 8px 22px rgba(0,0,0,.13);
+    }
+    [data-testid="stMetricLabel"] { color: #9db1c9 !important; font-weight: 600; }
+    [data-testid="stMetricValue"] { color: #f3f8ff !important; font-family: 'Space Grotesk',sans-serif; }
+    div.stButton > button, div.stFormSubmitButton > button {
+        border: 1px solid #1687b7;
+        border-radius: 9px;
+        background: linear-gradient(110deg, #087eae, #1463a6);
+        color: white;
+        font-weight: 700;
+        min-height: 2.65rem;
+        transition: all .18s ease;
+    }
+    div.stButton > button:hover, div.stFormSubmitButton > button:hover {
+        border-color: #67e8f9;
+        color: white;
+        box-shadow: 0 0 0 3px rgba(34,211,238,.12);
+        transform: translateY(-1px);
+    }
+    [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea,
+    [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+    [data-testid="stMultiSelect"] div[data-baseweb="select"] > div {
+        background: #0d1a2b !important;
+        border-color: #304763 !important;
+        border-radius: 9px !important;
+        color: #edf6ff !important;
+    }
+    [data-testid="stDataFrame"], [data-testid="stTable"] {
+        border: 1px solid #263a55;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    [data-testid="stAlert"] { border-radius: 10px; }
+    [data-testid="stExpander"] {
+        border: 1px solid #263a55;
+        border-radius: 10px;
+        background: rgba(16,29,48,.55);
+    }
+    hr { border-color: #263a55 !important; }
+    .pa-brand {
+        display:flex; align-items:center; gap:12px;
+        padding: 12px 4px 18px 4px;
+        border-bottom: 1px solid #263a55;
+        margin-bottom: 18px;
+    }
+    .pa-brand-mark {
+        width:42px; height:42px; border-radius:12px;
+        display:flex; align-items:center; justify-content:center;
+        background:linear-gradient(145deg,#0e7490,#1d4ed8);
+        color:white; font-size:22px; font-weight:700;
+        box-shadow:0 7px 20px rgba(14,116,144,.28);
+    }
+    .pa-brand-name { color:#f1f7ff; font:700 19px 'Space Grotesk',sans-serif; }
+    .pa-brand-sub { color:#8ea5bf; font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
+    .pa-topline {
+        display:flex; justify-content:space-between; align-items:center;
+        gap:12px; padding:10px 14px; margin:0 0 18px 0;
+        border:1px solid #263a55; border-radius:12px;
+        background:rgba(16,29,48,.78);
+    }
+    .pa-eyebrow { color:#67d5f2; font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .pa-top-title { color:#f1f7ff; font:600 15px 'Space Grotesk',sans-serif; }
+    .pa-pill {
+        border:1px solid #28516b; border-radius:999px; padding:5px 10px;
+        color:#a9e8f7; background:rgba(8,145,178,.12); font-size:11px; font-weight:600;
+    }
+    .pa-login-wrap {
+        max-width:760px; margin:5vh auto 0 auto; padding:34px;
+        border:1px solid #29425f; border-radius:20px;
+        background:linear-gradient(145deg,rgba(19,38,61,.96),rgba(10,23,40,.96));
+        box-shadow:0 22px 65px rgba(0,0,0,.28);
+    }
+    .pa-login-kicker { color:#67e8f9; font-size:11px; letter-spacing:.18em; font-weight:700; }
+    .pa-login-title { color:#f5f9ff; font:700 34px 'Space Grotesk',sans-serif; margin:8px 0; }
+    .pa-login-copy { color:#9db1c9; font-size:14px; line-height:1.65; }
+    .pa-login-feature {
+        padding:13px 15px; border:1px solid #29425f; border-radius:12px;
+        background:rgba(8,17,31,.48); margin-top:10px;
+        color:#c9d9e9; font-size:13px;
+    }
+    @media (max-width: 700px) {
+        .pa-login-wrap { padding:20px; margin-top:2vh; }
+        .pa-login-title { font-size:27px; }
+        h1 { font-size:1.7rem !important; }
     }
     </style>
     """,
@@ -1100,12 +1221,23 @@ if "last_investigation_details" not in st.session_state:
 
 # ---------- Authentication ----------
 if st.session_state.user is None:
-    st.title("🛡️ PrivAgent")
-    st.subheader("Secure Login")
-    st.write(
-        "Sign in to access the Privacy-Aware "
-        "Cybersecurity Analysis System."
+    st.markdown(
+        """
+        <div class="pa-login-wrap">
+          <div class="pa-login-kicker">PRIVACY-AWARE SECURITY OPERATIONS</div>
+          <div class="pa-login-title">PrivAgent <span style="color:#38bdf8">/</span> Secure Access</div>
+          <div class="pa-login-copy">
+            AI-assisted cybersecurity incident investigation with task-aware
+            data minimization and privacy enforcement.
+          </div>
+          <div class="pa-login-feature">◈ &nbsp; Task-aware event selection</div>
+          <div class="pa-login-feature">◈ &nbsp; Privacy-protected security evidence</div>
+          <div class="pa-login-feature">◈ &nbsp; AI-powered incident analysis</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
+    st.markdown("<div style='max-width:760px;margin:0 auto'>", unsafe_allow_html=True)
     with st.form("login_form"):
         username = st.text_input("Username")
         login_password = st.text_input("Password", type="password")
@@ -1122,6 +1254,7 @@ if st.session_state.user is None:
                 st.error("Invalid username or password.")
         except Exception as exc:
             st.error(f"Login failed: {exc}")
+    st.markdown("</div>", unsafe_allow_html=True)
     st.stop()
 
 # ---------- Logged-in User ----------
@@ -1138,8 +1271,19 @@ if st.sidebar.button("Logout"):
     st.rerun()
 
 # ---------- Sidebar and Database Connection ----------
-st.sidebar.title("🛡️ PrivAgent")
-st.sidebar.caption("Privacy-Aware Cybersecurity Analysis")
+st.sidebar.markdown(
+    """
+    <div class="pa-brand">
+      <div class="pa-brand-mark">P</div>
+      <div>
+        <div class="pa-brand-name">PrivAgent</div>
+        <div class="pa-brand-sub">Security Intelligence</div>
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+st.sidebar.caption("PRIVACY-AWARE CYBERSECURITY")
 # Database credentials come from deployment secrets or local environment variables.
 db_password = os.getenv("DB_PASSWORD")
 
@@ -1187,6 +1331,18 @@ else:
     st.stop()
 
 page = st.sidebar.radio("Navigation", available_pages)
+st.markdown(
+    f"""
+    <div class="pa-topline">
+      <div>
+        <div class="pa-eyebrow">SECURITY OPERATIONS WORKSPACE</div>
+        <div class="pa-top-title">PrivAgent &nbsp; / &nbsp; {page}</div>
+      </div>
+      <div class="pa-pill">{user_role.upper()} ACCESS</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 st.sidebar.divider()
 st.sidebar.caption("PrivAgent | Major Project")
 
