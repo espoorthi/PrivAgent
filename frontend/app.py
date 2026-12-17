@@ -982,25 +982,33 @@ st.markdown(
     .pa-panel-title { color:#f2f7ff; font:600 17px 'Space Grotesk',sans-serif; margin:5px 0; }
     .pa-panel-copy { color:#9db1c9; font-size:12px; line-height:1.55; }
     .pa-stat-number { color:#f4f9ff; font:700 25px 'Space Grotesk',sans-serif; }
+    /* Compact, viewport-fitted login screen */
+    [data-testid="stAppViewContainer"] .main .block-container {
+        max-width: 1320px;
+        padding-top: .65rem !important;
+        padding-bottom: .35rem !important;
+    }
+    [data-testid="stHeader"] { height: 2.2rem; }
     .pa-login-layout {
-        display:grid; grid-template-columns:1.1fr .9fr; gap:18px;
-        max-width:1050px; margin:5vh auto 0;
+        display:grid; grid-template-columns:1.08fr .92fr; gap:16px;
+        max-width:1240px; margin:1.2vh auto 0;
     }
     .pa-login-visual {
-        min-height:430px; border:1px solid #294967; border-radius:20px;
-        padding:34px; display:flex; flex-direction:column; justify-content:space-between;
+        min-height:0; height: min(68vh, 510px); box-sizing:border-box;
+        border:1px solid #294967; border-radius:18px;
+        padding:25px; display:flex; flex-direction:column; justify-content:space-between;
         background:
           radial-gradient(circle at 75% 35%,rgba(34,211,238,.20),transparent 28%),
           linear-gradient(145deg,#102d49,#091827 72%);
         box-shadow:0 22px 65px rgba(0,0,0,.25);
     }
     .pa-login-symbol {
-        width:76px; height:76px; display:flex; align-items:center; justify-content:center;
+        width:58px; height:58px; display:flex; align-items:center; justify-content:center;
         border:1px solid rgba(103,232,249,.45); border-radius:22px;
         background:rgba(8,145,178,.15); color:#67e8f9; font-size:37px;
         box-shadow:0 0 45px rgba(34,211,238,.12);
     }
-    .pa-login-visual-title { color:#f5faff; font:700 32px 'Space Grotesk',sans-serif; line-height:1.15; max-width:390px; }
+    .pa-login-visual-title { color:#f5faff; font:700 29px 'Space Grotesk',sans-serif; line-height:1.12; max-width:390px; }
     .pa-login-visual-copy { color:#a8bed4; font-size:13px; line-height:1.7; max-width:390px; }
     .pa-login-form {
         border:1px solid #29425f; border-radius:20px; padding:30px 26px;
@@ -1009,15 +1017,24 @@ st.markdown(
     }
     .pa-login-right {
         border:1px solid #294967; border-radius:20px; padding:30px 28px;
-        min-height:430px;
+        min-height:0; height:auto; padding:22px 24px 18px;
         background:
           radial-gradient(circle at 100% 0%,rgba(14,165,233,.13),transparent 35%),
           linear-gradient(150deg,#12243a,#0b1728);
         box-shadow:0 22px 65px rgba(0,0,0,.25);
     }
     [data-testid="stForm"] {
-        border:0 !important; padding:0 !important; background:transparent !important;
+        margin-top: -1px !important;
+        border:1px solid #294967 !important;
+        border-top:0 !important;
+        border-radius:0 0 18px 18px !important;
+        padding:2px 24px 18px !important;
+        background:linear-gradient(150deg,#12243a,#0b1728) !important;
+        box-shadow:0 18px 48px rgba(0,0,0,.22);
     }
+    [data-testid="stForm"] [data-testid="stWidgetLabel"] p {font-size:12px;}
+    [data-testid="stForm"] input {min-height:2.45rem !important;}
+    [data-testid="stForm"] button {min-height:2.55rem !important;}
     .pa-login-brandline {
         display:flex; align-items:center; gap:10px; color:#eaf6ff;
         font:700 14px 'Space Grotesk',sans-serif; letter-spacing:.04em;
@@ -1027,21 +1044,25 @@ st.markdown(
         justify-content:center;background:linear-gradient(140deg,#0891b2,#2563eb);
         color:white;font-size:17px;box-shadow:0 0 22px rgba(34,211,238,.2);
     }
-    .pa-login-divider {height:1px;background:linear-gradient(90deg,#2b526f,transparent);margin:22px 0;}
+    .pa-login-divider {height:1px;background:linear-gradient(90deg,#2b526f,transparent);margin:13px 0;}
     .pa-login-trust {display:flex;gap:8px;align-items:center;color:#89a4bf;font-size:11px;margin-top:22px;}
     .pa-login-trust-dot {width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.65);}
     .pa-login-visual-grid {
-        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:24px;
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:17px;
     }
     .pa-login-mini {
-        border:1px solid rgba(103,232,249,.17);border-radius:11px;padding:11px;
+        border:1px solid rgba(103,232,249,.17);border-radius:10px;padding:9px;
         background:rgba(5,17,31,.42);color:#b9cfe2;font-size:11px;line-height:1.4;
     }
     .pa-login-mini strong {display:block;color:#67e8f9;font:600 12px 'Space Grotesk',sans-serif;margin-bottom:4px;}
     @media (max-width: 800px) {
-        .pa-login-layout { grid-template-columns:1fr; margin-top:2vh; }
-        .pa-login-visual { min-height:260px; padding:24px; }
-        .pa-login-form { padding:22px; }
+        .pa-login-layout { grid-template-columns:1fr; margin-top:1vh; }
+        .pa-login-visual { height:auto; min-height:0; padding:22px; }
+        .pa-login-right { padding:20px; }
+        [data-testid="stForm"] { padding:2px 20px 16px !important; }
+    }
+    @media (min-height: 850px) {
+        .pa-login-visual { height: min(62vh, 540px); }
     }
     @media (max-width: 700px) {
         .pa-login-wrap { padding:20px; margin-top:2vh; }
@@ -1318,7 +1339,7 @@ if st.session_state.user is None:
     # Login-only layout: two real Streamlit columns keep the form inside its card.
     st.markdown(
         """
-        <div style="max-width:1120px;margin:3vh auto 12px;text-align:center">
+        <div style="max-width:1240px;margin:.5vh auto 7px;text-align:center">
           <div class="pa-eyebrow">PRIVACY-AWARE SECURITY OPERATIONS PLATFORM</div>
           <div style="font:700 13px 'Space Grotesk',sans-serif;color:#8fa9c3;letter-spacing:.22em;margin-top:8px">
             PRIVAGENT <span style="color:#38bdf8">/</span> SECURE ACCESS
@@ -1335,12 +1356,12 @@ if st.session_state.user is None:
             <div class="pa-login-visual">
               <div>
                 <div class="pa-login-symbol">⌘</div>
-                <div class="pa-eyebrow" style="margin-top:30px">AI-POWERED SECURITY INTELLIGENCE</div>
+                <div class="pa-eyebrow" style="margin-top:18px">AI-POWERED SECURITY INTELLIGENCE</div>
                 <div class="pa-login-visual-title">
                   Investigate threats.<br>
                   <span style="color:#67e8f9">Protect privacy.</span>
                 </div>
-                <div class="pa-login-visual-copy" style="margin-top:13px">
+                <div class="pa-login-visual-copy" style="margin-top:9px;line-height:1.55">
                   Turn Windows security events into meaningful investigation evidence.
                   PrivAgent selects relevant data, minimizes unnecessary exposure and
                   enables AI analysis using privacy-protected records.
@@ -1352,7 +1373,7 @@ if st.session_state.user is None:
                   <div class="pa-login-mini"><strong>04 / INVESTIGATE</strong>AI analysis of protected evidence</div>
                 </div>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:25px">
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:15px">
                 <span class="pa-pill">TASK-AWARE ANALYSIS</span>
                 <span class="pa-pill">TADME ENGINE</span>
                 <span class="pa-pill">PRIVACY-FIRST AI</span>
@@ -1402,7 +1423,7 @@ if st.session_state.user is None:
 
         st.markdown(
             """
-              <div class="pa-login-trust">
+              <div class="pa-login-trust" style="margin-top:12px">
                 <span class="pa-login-trust-dot"></span>
                 Secure application access
               </div>
