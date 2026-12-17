@@ -1426,7 +1426,27 @@ elif page == "Investigation":
                             "Task analysis, selective retrieval, minimization and masking completed."
                         )
 
-                        # MODULE 4 automatically analyzes protected records only.
+                        # Present the protected-data stage before Module 4.
+                        st.divider()
+                        st.header("After Privacy Enforcement")
+                        st.caption(
+                            "These are the minimized and privacy-protected event records. "
+                            "The same protected records shown here are passed to Module 4."
+                        )
+                        st.subheader("Privacy-Protected Security Events")
+                        st.dataframe(
+                            protected_data,
+                            use_container_width=True,
+                            hide_index=True,
+                        )
+
+                        # MODULE 4 automatically analyzes the exact protected records above.
+                        st.divider()
+                        st.header("Module 4 - Privacy-Aware AI Incident Analysis")
+                        st.caption(
+                            "Gemini receives the protected records shown above, "
+                            "not the original unmasked database records."
+                        )
                         try:
                             with st.spinner(
                                 "Module 4: Gemini is analyzing the protected security events..."
@@ -1450,7 +1470,7 @@ elif page == "Investigation":
                                 excluded_fields=excluded_fields,
                                 masked_fields=masked_fields,
                             )
-                            st.subheader("Module 4 - AI Incident Analysis")
+                            st.subheader("AI Incident Analysis Report")
                             st.markdown(report)
                         except Exception as analysis_exc:
                             st.session_state.incident_analysis_report = None
