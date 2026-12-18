@@ -826,19 +826,18 @@ elif page == "Investigation":
           <div class="pa-hero-title">Investigate with evidence. Protect by design.</div>
           <div class="pa-hero-copy">
             Describe a security concern. PrivAgent identifies the relevant telemetry,
-            minimizes exposure and analyzes only privacy-protected event records.
+            retrieves only necessary records and applies privacy protection before AI analysis.
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
     st.markdown('<div class="pa-section-label">INVESTIGATION PIPELINE</div>', unsafe_allow_html=True)
-    stage_cols = st.columns(4)
+    stage_cols = st.columns(3)
     stages = [
         ("01", "TASK ANALYSIS", "Understand the request and select event fields."),
         ("02", "TADME", "Retrieve only relevant security evidence."),
         ("03", "PRIVACY SHIELD", "Exclude unnecessary fields and mask identifiers."),
-        ("04", "AI ANALYSIS", "Analyze protected records and report findings."),
     ]
     for col, (num, title, desc) in zip(stage_cols, stages):
         col.markdown(
@@ -1013,59 +1012,11 @@ elif page == "Investigation":
                             "and configured privacy rules were applied."
                         )
 
-                        # Module 4 analyzes the protected DataFrame without displaying event rows here.
-                        st.divider()
-                        st.subheader("AI Incident Analysis")
-                        st.caption(
-                            "Gemini analyzes the minimized and privacy-protected event records. "
-                            "Raw event values are not displayed in this Investigation page."
+                        st.info(
+                            "Module 3 is complete. The protected records are saved for Module 4. "
+                            "To generate the AI incident report, open **Module 4 - Incident Analysis** "
+                            "from the navigation menu and run the analysis there."
                         )
-                        try:
-                            with st.spinner(
-                                "Module 4: Gemini is analyzing the protected security events..."
-                            ):
-                                report = analyze_incident(
-                                    protected_data.copy(), query_text.strip()
-                                )
-                            st.session_state.incident_analysis_report = report
-                            write_audit_log(
-                                db_password, logged_in_user,
-                                action="Gemini incident analysis",
-                                status="SUCCESS",
-                                details=(
-                                    "Module 4 automatically analyzed minimized "
-                                    "and privacy-protected event records."
-                                ),
-                                investigation_query=query_text.strip(),
-                                event_ids=valid_event_ids,
-                                selected_fields=list(minimized_data.columns),
-                                record_count=len(protected_data),
-                                excluded_fields=excluded_fields,
-                                masked_fields=masked_fields,
-                            )
-                            st.subheader("AI Incident Analysis Report")
-                            st.markdown(report)
-                        except Exception as analysis_exc:
-                            st.session_state.incident_analysis_report = None
-                            try:
-                                write_audit_log(
-                                    db_password, logged_in_user,
-                                    action="Gemini incident analysis",
-                                    status="FAILED",
-                                    details=str(analysis_exc)[:1000],
-                                    investigation_query=query_text.strip(),
-                                    event_ids=valid_event_ids,
-                                    selected_fields=list(minimized_data.columns),
-                                    record_count=len(protected_data),
-                                    excluded_fields=excluded_fields,
-                                    masked_fields=masked_fields,
-                                )
-                            except Exception:
-                                pass
-                            st.error(
-                                "Privacy enforcement completed, but Module 4 analysis failed: "
-                                + str(analysis_exc)
-                            )
             except Exception as exc:
                 st.error(f"Investigation failed: {exc}")
 
@@ -1114,8 +1065,8 @@ elif page == "After Privacy Enforcement":
           <div class="pa-hero-kicker">PRIVACY CONTROL / PROTECTED EVIDENCE</div>
           <div class="pa-hero-title">After Privacy Enforcement</div>
           <div class="pa-hero-copy">
-            Inspect the minimized security evidence prepared for AI analysis.
-            Module 4 consumes this protected dataset, never the original raw records.
+            Inspect the minimized and privacy-protected security evidence.
+            Module 4 can use these protected records when you run it separately.
           </div>
         </div>
         """,
@@ -1155,7 +1106,7 @@ elif page == "Module 4 - Incident Analysis":
 
     st.title("Module 4 - Privacy-Aware AI Incident Analysis")
     st.caption(
-        "Admin verification page: Module 4 normally runs automatically during an investigation."
+        "Module 4 runs only when you start it here. It uses the protected records saved by Module 3."
     )
     protected_data = st.session_state.protected_investigation_data
     details = st.session_state.last_investigation_details
