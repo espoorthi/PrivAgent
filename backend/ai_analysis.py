@@ -1,6 +1,7 @@
 
 import json
 import os
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -8,9 +9,76 @@ from dotenv import load_dotenv
 from google import genai
 
 
-# Load Gemini API key from project .env
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
+
+
+def generate_with_retry(client, prompt):
+    """Retry temporary Gemini API errors and optionally use a fallback model."""
+
+    primary_model = os.getenv(
+        "GEMINI_MODEL",
+        "gemini-2.5-flash-lite"
+    )
+
+    fallback_model = os.getenv("GEMINI_FALLBACK_MODEL", "").strip()
+
+    models = [primary_model]
+
+    if fallback_model and fallback_model != primary_model:
+        models.append(fallback_model)
+
+    last_error = None
+
+    for model in models:
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=model,
+                    contents=prompt
+                )
+
+                if not response.text or not response.text.strip():
+                    raise RuntimeError(
+                        "Gemini returned an empty response."
+                    )
+
+                return response.text.strip()
+
+            except Exception as exc:
+                error_message = str(exc).lower()
+
+                temporary_error = any(
+                    code in error_message
+                    for code in ["429", "500", "502", "503", "504"]
+                ) or any(
+                    word in error_message
+                    for word in [
+                        "unavailable",
+                        "overloaded",
+                        "temporarily",
+                        "deadline exceeded"
+                    ]
+                )
+
+                last_error = exc
+
+                if not temporary_error:
+                    raise RuntimeError(
+                        f"Gemini API error using {model}: {exc}"
+                    ) from exc
+
+                if attempt < 2:
+                    time.sleep(2 ** (attempt + 1))
+
+        # If the primary model fails after retries,
+        # try the configured fallback model.
+
+    raise RuntimeError(
+        "Gemini is temporarily unavailable. "
+        "Please try again after some time. "
+        f"Last error: {last_error}"
+    )
 
 
 def analyze_incident(protected_data, investigation_query):
@@ -23,7 +91,7 @@ def analyze_incident(protected_data, investigation_query):
 
     if not api_key:
         raise ValueError(
-            "Gemini API key not found. Check the project .env file."
+            "Gemini API key not found. Check the project environment settings."
         )
 
     if protected_data is None:
@@ -35,10 +103,11 @@ def analyze_incident(protected_data, investigation_query):
     if protected_data.empty:
         raise ValueError("Privacy-protected investigation data is empty.")
 
-    # Convert only privacy-protected records into JSON
+    if not investigation_query or not investigation_query.strip():
+        raise ValueError("Investigation query is empty.")
+
     records = protected_data.fillna("").to_dict(orient="records")
 
-    # Limit records to control API request size
     max_records = 500
     truncated = len(records) > max_records
     records = records[:max_records]
@@ -90,22 +159,6 @@ IMPORTANT RULES:
 - Provide practical defensive security recommendations.
 """
 
-    # Gemini API integration
-    model_name = os.getenv(
-        "GEMINI_MODEL",
-        "gemini-2.5-flash-lite"
-    )
-
     client = genai.Client(api_key=api_key)
 
-    response = client.models.generate_content(
-        model=model_name,
-        contents=prompt
-    )
-
-    report = response.text
-
-    if not report or not report.strip():
-        raise RuntimeError("Gemini returned an empty incident report.")
-
-    return report.strip()
+    return generate_with_retry(client, prompt)
